@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TNPSC Part-B Exam Portal | General Studies &amp; Aptitude (EN + தமிழ்)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" id="brandHomeBtn" role="button" tabindex="0" aria-label="Go to Dashboard">
+          <div class="brand-badge">Part-B</div>
+          <div class="brand-text">
+            <h1>TNPSC Part-B Practice Portal</h1>
+            <p class="tamil-sub">பகுதி-ஆ: பொது அறிவு &amp; திறனறிவு (25 Sets • 100 Qs • Untimed)</p>
+          </div>
+        </div>
+        <nav class="top-nav" id="topNav">
+          <button class="nav-pill active" data-view="dashboard">Papers (25)</button>
+          <button class="nav-pill" data-view="tracker">Weak/Strong Tracker</button>
+          <button class="nav-pill" data-view="bookmarks">Bookmarks <span class="badge-count" id="navBookmarkCount">0</span></button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+      <!-- VIEW 1: DASHBOARD -->
+      <section id="view-dashboard" class="view active">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="pill-tag">CCSE4GT / Group II &amp; IV Part-B Pattern • Bilingual EN + தமிழ்</span>
+            <h2>General Studies &amp; Aptitude Exam Series</h2>
+            <p>
+              25 non-repeating question papers &times; 100 intermediate-to-advanced questions (Q.101–200, 150 Marks).
+              <strong>No timer</strong> — practice calmly, bookmark questions for later check, get instant explanations for wrong answers, and track your strong &amp; weak portions.
+            </p>
+          </div>
+          <div class="hero-stats" id="heroStats">
+            <div class="stat-box">
+              <span class="stat-val" id="statAttempted">0 / 25</span>
+              <span class="stat-lbl">Papers Completed</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val" id="statAvgMarks">—</span>
+              <span class="stat-lbl">Avg Marks (/150)</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val" id="statAccuracy">—</span>
+              <span class="stat-lbl">Overall Accuracy</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val" id="statBookmarks">0</span>
+              <span class="stat-lbl">Bookmarked Qs</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Weak/Strong Snapshot -->
+        <div class="card portion-preview-card" id="dashboardTrackerPreview">
+          <div class="card-head">
+            <div>
+              <h3>Strong &amp; Weak Portion Snapshot</h3>
+              <p class="muted">Live accuracy across all 8 Part-B portions from your completed exams</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="openFullTrackerBtn">View Full Analysis &rarr;</button>
+          </div>
+          <div class="portion-mini-grid" id="portionMiniGrid"></div>
+        </div>
+
+        <!-- Papers Filter Bar -->
+        <div class="papers-toolbar">
+          <div>
+            <h3>Question Papers (Set 01 – Set 25)</h3>
+            <p class="muted">75 General Studies + 25 Aptitude &amp; Mental Ability per set • Zero repeated questions</p>
+          </div>
+          <div class="filter-pills" id="paperFilterPills">
+            <button class="filter-pill active" data-filter="all">All (25)</button>
+            <button class="filter-pill" data-filter="pending">Not Started</button>
+            <button class="filter-pill" data-filter="inprogress">In Progress</button>
+            <button class="filter-pill" data-filter="completed">Completed</button>
+          </div>
+        </div>
+
+        <!-- 25 Papers Grid -->
+        <div class="papers-grid" id="papersGrid"></div>
+      </section>
+
+      <!-- VIEW 2: EXAM TAKING VIEW -->
+      <section id="view-exam" class="view">
+        <div class="exam-header card">
+          <div class="exam-header-top">
+            <div>
+              <button class="btn btn-ghost btn-sm" id="exitExamBtn">&larr; Back to Papers</button>
+              <span class="exam-code-badge" id="examPaperCode">CCSE4GT-PB/SET-01</span>
+              <h2 id="examPaperTitle">Model Paper 01</h2>
+              <p class="tamil-sub" id="examPaperTitleTa">பகுதி-ஆ – பொது அறிவு | வினாக்கள்: 101–200 | மொத்த மதிப்பெண்கள்: 150</p>
+            </div>
+            <div class="exam-meta-right">
+              <span class="untimed-badge" title="No timer — write at your own pace">Untimed Mode (No Timer)</span>
+              <span class="progress-badge" id="examAnsweredBadge">Answered: 0 / 100</span>
+            </div>
+          </div>
+
+          <div class="exam-controls-bar">
+            <div class="control-group">
+              <label class="control-label">View:</label>
+              <div class="segmented" id="examLayoutToggle">
+                <button class="seg-btn active" data-mode="single">One-by-One</button>
+                <button class="seg-btn" data-mode="all">Full Paper Booklet</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <label class="control-label">Language:</label>
+              <div class="segmented" id="examLangToggle">
+                <button class="seg-btn active" data-lang="both">EN + தமிழ் (PDF)</button>
+                <button class="seg-btn" data-lang="en">English</button>
+                <button class="seg-btn" data-lang="ta">தமிழ்</button>
+              </div>
+            </div>
+            <div class="control-group exam-action-btns">
+              <button class="btn btn-secondary btn-sm" id="openPaletteBtn">Question Palette (1–100)</button>
+              <button class="btn btn-primary btn-sm" id="submitExamTopBtn">Submit Exam</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="exam-workspace">
+          <!-- Question Area -->
+          <div class="exam-questions-col" id="examQuestionsContainer"></div>
+
+          <!-- Desktop Sticky Question Palette -->
+          <aside class="exam-palette-sidebar card" id="desktopPalette">
+            <div class="palette-head">
+              <h4>OMR Question Palette</h4>
+              <span class="muted" id="paletteSummary">0/100</span>
+            </div>
+            <div class="palette-legend">
+              <span><i class="dot dot-ans"></i> Answered</span>
+              <span><i class="dot dot-bm"></i> Bookmarked</span>
+              <span><i class="dot dot-cur"></i> Current</span>
+              <span><i class="dot dot-un"></i> Unanswered</span>
+            </div>
+            <div class="palette-filters">
+              <button class="pf-btn active" data-pfilter="all">All</button>
+              <button class="pf-btn" data-pfilter="unanswered">Unanswered</button>
+              <button class="pf-btn" data-pfilter="bookmarked">Bookmarked</button>
+            </div>
+            <div class="palette-grid" id="desktopPaletteGrid"></div>
+            <button class="btn btn-primary btn-block" id="submitExamSidebarBtn">Submit &amp; Check Answers</button>
+          </aside>
+        </div>
+
+        <!-- Mobile/Single-Question Bottom Nav -->
+        <div class="exam-bottom-bar" id="examBottomBar">
+          <button class="btn btn-secondary" id="prevQBtn">&larr; Prev</button>
+          <button class="btn btn-ghost" id="clearQBtn">Clear</button>
+          <button class="btn btn-bookmark" id="bottomBookmarkBtn" aria-label="Bookmark question">
+            <span class="bm-icon">&#9734;</span> <span class="bm-txt">Bookmark</span>
+          </button>
+          <button class="btn btn-primary" id="nextQBtn">Next &rarr;</button>
+        </div>
+      </section>
+
+      <!-- VIEW 3: EXAM RESULT & REVIEW VIEW -->
+      <section id="view-result" class="view">
+        <div class="result-top-bar">
+          <button class="btn btn-ghost btn-sm" id="resultBackBtn">&larr; Back to All Papers</button>
+          <div class="result-top-actions">
+            <button class="btn btn-secondary btn-sm" id="retakePaperBtn">Retake This Paper</button>
+            <button class="btn btn-primary btn-sm" id="resultToTrackerBtn">Overall Tracker</button>
+          </div>
+        </div>
+
+        <div class="card result-summary-card" id="resultSummaryCard"></div>
+
+        <!-- Strong & Weak Portions for THIS paper -->
+        <div class="card" id="resultPortionBreakdown"></div>
+
+        <!-- Review Filters -->
+        <div class="review-toolbar card">
+          <div>
+            <h3>Answer Sheet &amp; Explanations</h3>
+            <p class="muted">Wrong &amp; unanswered questions automatically show short explanations in English &amp; Tamil.</p>
+          </div>
+          <div class="filter-pills" id="reviewFilterPills">
+            <button class="filter-pill active" data-rfilter="all">All (100)</button>
+            <button class="filter-pill" data-rfilter="wrong">Wrong</button>
+            <button class="filter-pill" data-rfilter="correct">Correct</button>
+            <button class="filter-pill" data-rfilter="unanswered">Skipped / (E)</button>
+            <button class="filter-pill" data-rfilter="bookmarked">Bookmarked</button>
+          </div>
+        </div>
+
+        <div class="review-list" id="reviewList"></div>
+      </section>
+
+      <!-- VIEW 4: CUMULATIVE STRONG/WEAK TRACKER -->
+      <section id="view-tracker" class="view">
+        <div class="card tracker-hero">
+          <div class="card-head">
+            <div>
+              <h2>Performance &amp; Strong / Weak Portion Tracker</h2>
+              <p class="muted">Aggregated across all completed question papers • Updated automatically after every exam</p>
+            </div>
+            <button class="btn btn-danger-outline btn-sm" id="resetProgressBtn">Reset All Data</button>
+          </div>
+          <div id="trackerOverallContent"></div>
+        </div>
+
+        <div class="tracker-two-col">
+          <div class="card">
+            <h3>Portion-Wise Strength &amp; Improvement Areas</h3>
+            <p class="muted">Strong (&ge; 75%) • Moderate (50%–74%) • Weak (&lt; 50%)</p>
+            <div id="trackerSubjectsDetail"></div>
+          </div>
+          <div class="card">
+            <h3>Subtopic Diagnostics (Weakest &amp; Strongest)</h3>
+            <p class="muted">Pinpoints exact chapters/concepts to revise next</p>
+            <div id="trackerSubtopicsDetail"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Completed Exam History</h3>
+          <div class="table-wrap" id="trackerHistoryTable"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: BOOKMARKED QUESTIONS VAULT -->
+      <section id="view-bookmarks" class="view">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Bookmarked Questions for Later Check</h2>
+              <p class="muted">All questions marked with the bookmark icon across your 25 exam sets</p>
+            </div>
+            <div class="bookmark-filters">
+              <select id="bookmarkSubjectFilter" class="select-input">
+                <option value="all">All Portions</option>
+              </select>
+            </div>
+          </div>
+          <div id="bookmarksList" class="bookmarks-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Question Palette Modal (for mobile & quick access) -->
+  <dialog id="paletteDialog" class="modal-dialog">
+    <div class="modal-head">
+      <h3>Question Palette (101–200)</h3>
+      <button class="btn btn-ghost btn-sm" id="closePaletteDialogBtn">&times; Close</button>
+    </div>
+    <div class="palette-legend">
+      <span><i class="dot dot-ans"></i> Answered</span>
+      <span><i class="dot dot-bm"></i> Bookmarked</span>
+      <span><i class="dot dot-cur"></i> Current</span>
+      <span><i class="dot dot-un"></i> Unanswered</span>
+    </div>
+    <div class="palette-filters" id="modalPaletteFilters">
+      <button class="pf-btn active" data-pfilter="all">All</button>
+      <button class="pf-btn" data-pfilter="unanswered">Unanswered</button>
+      <button class="pf-btn" data-pfilter="bookmarked">Bookmarked</button>
+    </div>
+    <div class="palette-grid modal-palette-grid" id="modalPaletteGrid"></div>
+    <div class="modal-foot">
+      <button class="btn btn-primary btn-block" id="submitFromModalBtn">Submit &amp; Check Answers</button>
+    </div>
+  </dialog>
+
+  <!-- Submit Confirmation Dialog -->
+  <dialog id="submitDialog" class="modal-dialog modal-sm">
+    <div class="modal-head">
+      <h3>Submit Question Paper?</h3>
+      <button class="btn btn-ghost btn-sm" id="cancelSubmitBtn">&times;</button>
+    </div>
+    <div class="modal-body" id="submitDialogBody"></div>
+    <div class="modal-foot modal-foot-row">
+      <button class="btn btn-secondary" id="keepWritingBtn">Continue Writing</button>
+      <button class="btn btn-primary" id="confirmSubmitBtn">Yes, Grade My Exam</button>
+    </div>
+  </dialog>
+
+  <script src="data/papers-index.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
